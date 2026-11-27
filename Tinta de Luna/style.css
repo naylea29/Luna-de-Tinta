@@ -1,0 +1,334 @@
+/* Estilos generales y diseño nocturno/mágico */
+:root {
+    --bg-oscuro: #111625;
+    --bg-card: #1c233a;
+    --morado-claro: #9b72cf;
+    --amarillo-luna: #f3e5ab;
+    --texto-claro: #f4f4f9;
+    --texto-gris: #b0b3c1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-oscuro);
+    color: var(--texto-claro);
+    overflow-x: hidden;
+}
+
+/* Barra de Navegación */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(17, 22, 37, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(155, 114, 207, 0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--amarillo-luna);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--texto-claro);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.activo {
+    color: var(--morado-claro);
+}
+
+/* Sistema de Secciones (Ocultar/Mostrar) */
+.seccion {
+    display: none;
+    padding: 120px 8% 60px 8%;
+    min-height: 100vh;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+/* Hero (Inicio) */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.subtitulo {
+    color: var(--morado-claro);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin: 15px 0;
+    color: var(--amarillo-luna);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--texto-gris);
+    margin-bottom: 25px;
+}
+
+.btn-magico, .btn-agregar, .btn-comprar {
+    background: linear-gradient(135deg, #9b72cf, #6b43a7);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-magico:hover, .btn-agregar:hover, .btn-comprar:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Ilustración Mágica (Luna, estrellas, gato) */
+.hero-ilustracion {
+    position: relative;
+    width: 250px;
+    height: 250px;
+}
+
+.luna-grande {
+    width: 200px;
+    height: 200px;
+    background: var(--amarillo-luna);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(243, 229, 171, 0.4);
+    position: absolute;
+    top: 50px;
+    left: 50px;
+}
+
+.gato-silueta {
+    position: absolute;
+    bottom: 30px;
+    right: 50px;
+    font-size: 3rem;
+    color: #111625;
+}
+
+.estrella {
+    position: absolute;
+    color: var(--amarillo-luna);
+    font-size: 1.5rem;
+    animation: parpadear 2s infinite alternate;
+}
+
+.e1 { top: 20px; left: 30px; }
+.e2 { top: 80px; right: 20px; font-size: 1.2rem; }
+.e3 { bottom: 40px; left: 40px; }
+
+@keyframes parpadear {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Catálogo y Tarjetas de Productos */
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-seccion h2, .productos-destacados h2, .nosotros-contenedor h2, .carrito-contenedor h2 {
+    font-size: 2.2rem;
+    color: var(--amarillo-luna);
+    margin-bottom: 10px;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card-producto {
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(155, 114, 207, 0.1);
+    transition: transform 0.3s;
+}
+
+.card-producto:hover {
+    transform: translateY(-5px);
+    border-color: rgba(155, 114, 207, 0.4);
+}
+
+.imagen-placeholder {
+    height: 120px;
+    background: rgba(155, 114, 207, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--morado-claro);
+    margin-bottom: 15px;
+}
+
+.card-producto h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.card-producto p {
+    font-size: 0.9rem;
+    color: var(--texto-gris);
+    margin-bottom: 15px;
+}
+
+.precio {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--amarillo-luna);
+    margin-bottom: 15px;
+}
+
+/* Sección Nosotros */
+.nosotros-contenedor {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.nosotros-caja {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 20px;
+    border: 1px solid rgba(155, 114, 207, 0.2);
+}
+
+.nosotros-caja p {
+    font-size: 1.1rem;
+    color: var(--texto-gris);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.frase-magica {
+    margin-top: 30px;
+    font-style: italic;
+    color: var(--amarillo-luna);
+    font-size: 1.2rem;
+}
+
+.frase-magica i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Sección Carrito */
+.carrito-contenedor {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(155, 114, 207, 0.2);
+}
+
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.carrito-total {
+    margin-top: 25px;
+    text-align: right;
+    border-top: 2px solid rgba(155, 114, 207, 0.3);
+    padding-top: 15px;
+}
+
+.botones-carrito {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-vaciar {
+    background: transparent;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-vaciar:hover {
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: var(--texto-gris);
+    padding: 20px;
+}
+
+/* Notificación Flotante */
+.notificacion {
+    position: fixed;
+    bottom: -50px;
+    right: 30px;
+    background: var(--morado-claro);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: bottom 0.3s ease;
+    z-index: 2000;
+    font-weight: bold;
+}
+
+.notificacion.mostrar {
+    bottom: 30px;
+}

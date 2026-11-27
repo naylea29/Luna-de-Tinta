@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna de Tinta - Papelería Creativa</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos para el carrito y elementos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-moon"></i>
+            <span>Luna de Tinta</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="mostrarSeccion('inicio')" class="activo">Inicio</a></li>
+                <li><a href="#" onclick="mostrarSeccion('catalogo')">Catálogo</a></li>
+                <li><a href="#" onclick="mostrarSeccion('nosotros')">Nosotros</a></li>
+                <li><a href="#" onclick="mostrarSeccion('carrito')"><i class="fa-solid fa-cart-shopping"></i> Carrito (<span id="contador-carrito">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN: INICIO -->
+    <section id="inicio" class="seccion activa">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="subtitulo">Papelería creativa</span>
+                <h1>BIENVENIDO A LUNA DE TINTA</h1>
+                <p>Tu imaginación merece brillar</p>
+                <button class="btn-magico" onclick="mostrarSeccion('catalogo')">Explorar productos</button>
+            </div>
+            <div class="hero-ilustracion">
+                <!-- Elementos mágicos (Luna, estrellas, gato) -->
+                <div class="luna-grande"></div>
+                <div class="gato-silueta"><i class="fa-solid fa-cat"></i></div>
+                <div class="estrella e1">★</div>
+                <div class="estrella e2">✨</div>
+                <div class="estrella e3">★</div>
+            </div>
+        </div>
+
+       
+    </section>
+
+    <!-- SECCIÓN: CATÁLOGO -->
+    <section id="catalogo" class="seccion">
+        <div class="titulo-seccion">
+            <h2>Nuestro catálogo</h2>
+            <p>Elige tus próximos tesoros mágicos.</p>
+        </div>
+        <div class="grid-productos">
+            <div class="card-producto">
+                <div><img src="imagescuaderno-lunar.jpg" width="200" height="300"></img></div>
+                <h3>Cuaderno Lunar</h3>
+                <p>Un espacio para tus ideas y secretos.</p>
+                <span class="precio">$85.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Cuaderno Lunar', 85)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div><img src="cuaderno-bosque.jpg" width="200" height="300"></img></div>
+                <h3>Cuaderno del Bosque Mágico</h3>
+                <p>Cuaderno de bosque encantado</p>
+                <span class="precio">$110.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Cuaderno del Bosque Mágico', 110)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div><img src="pluma-estelar.jpg" width="200" height="300"></div>
+                <h3>Plumas Estelares</h3>
+                <p>Escribe cada palabra con un toque de magia.</p>
+                <span class="precio">$45.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Plumas Estelares', 45)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div><img src="colores-galaxia.jpg" width="200" height="300"></div>
+                <h3>Colores Galaxia</h3>
+                <p>Colores inspirados en nebulosas</p>
+                <span class="precio">$120.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Colores Galaxia', 120)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div><img src="stikers.jpg" width="200" height="300"></div>
+                <h3>Stickers Celestiales</h3>
+                <p>Lunitas y estrellas para decorar tus cosas.</p>
+                <span class="precio">$30.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Stickers Celestiales', 30)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div><img src="separador.jpg" width="200" height="300"></div>
+                <h3>Separador Lunar</h3>
+                <p>Separador de libros con diseño lunar y borls decorativa</p>
+                <span class="precio">$35.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Separador Lunar', 35)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <h3>Kit de Colores</h3>
+                <p>Colores mágicos para crear nuevos mundos.</p>
+                <span class="precio">$120.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Kit de Colores', 120)">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <h3>Kit Guadián de Sueños</h3>
+                <p>Cuadernos, cintas decotativas  stikers lunares para proteger los sueños</p>
+                <span class="precio">$195.00 MXN</span>
+                <button class="btn-agregar" onclick="agregarAlCarro('Kit Guadián de Sueños', 195)">Añadir al carrito</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECCIÓN: NOSOTROS -->
+    <section id="nosotros" class="seccion">
+        <div class="nosotros-contenedor">
+            <h2>Nuestra historia</h2>
+            <div class="nosotros-caja">
+                <p>En <strong>Luna de Tinta</strong> creemos que cada gran historia comienza con una pequeña idea.</p>
+                <p>Creamos este espacio para que estudiantes, artistas y soñadores encuentren los materiales perfectos para expresar su creatividad.</p>
+                <div class="frase-magica">
+                    <i class="fa-solid fa-wand-magic-sparkles"><span>La magia también se escribe</span></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CARRITO -->
+    <section id="carrito" class="seccion">
+        <div class="carrito-contenedor">
+            <h2>Tu bolsa mágica</h2>
+            <div id="lista-carrito">
+                <!-- Los productos seleccionados aparecerán aquí dinámicamente -->
+                <p class="carrito-vacio">Tu carrito está vacío.</p>
+            </div>
+            <div class="carrito-total" id="seccion-total" style="display: none;">
+                <h3>Total: <span id="precio-total">$0.00 MXN</span></h3>
+                <div class="botones-carrito">
+                    <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+                    <button class="btn-comprar" onclick="finalizarCompra()">Finalizar compra</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notificación flotante -->
+    <div id="notificacion" class="notificacion">Productos añadidos al carrito!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>--+
